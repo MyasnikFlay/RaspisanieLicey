@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание класса</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif; min-height: 100vh;
+  background: linear-gradient(-45deg, #0f172a, #1e293b, #1a1040, #0f172a);
+  background-size: 400% 400%; animation: bg 15s ease infinite;
+  color: #f1f5f9; padding: 30px 20px; text-align: center;
+}
+@keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; color: #93c5fd; text-decoration: none;
+  padding: 10px 20px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px;
+  transition: background .3s, transform .3s; animation: fadeUp .5s ease both;
+}
+.back:hover { background: rgba(96,165,250,.15); transform: translateX(-4px); }
+h1 {
+  margin: 22px 0 30px; font-size: clamp(26px, 4vw, 38px);
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: fadeUp .6s .1s ease both;
+}
+#photos { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; padding-bottom: 60px; }
+img {
+  width: 100%; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  opacity: 0; animation: fadeUp .6s ease forwards;
+}
+.empty {
+  border: 2px dashed #475569; border-radius: 18px; padding: 50px 20px;
+  color: #94a3b8; animation: fadeUp .5s .2s ease both;
+}
+.empty .emoji { font-size: 48px; display: block; margin-bottom: 14px; }
+.spinner {
+  width: 44px; height: 44px; margin: 30px auto; border-radius: 50%;
+  border: 4px solid #334155; border-top-color: #60a5fa;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Все классы</a>
+<h1 id="title"></h1>
+<div id="photos"><div class="spinner"></div></div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const cls = params.get("class");
+  const names = { "10A": "10А", "10I": "10И", "10BG": "10Б/Г" };
+  document.getElementById("title").textContent = "Расписание · " + (names[cls] || "Класс");
+
+  fetch("photos?class=" + cls).then(r => r.json()).then(list => {
+    const box = document.getElementById("photos");
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><span class="emoji">🗂️</span>Расписание для этого класса пока не загружено</div>';
+      return;
+    }
+    box.innerHTML = "";
+    list.forEach((f, i) => {
+      const img = new Image();
+      img.src = "uploads/" + cls + "/" + f;
+      img.style.animationDelay = (i * 0.15) + "s";
+      img.alt = "Расписание";
+      box.appendChild(img);
+    });
+  }).catch(() => {
+    document.getElementById("photos").innerHTML =
+      '<div class="empty"><span class="emoji">⚠️</span>Не удалось загрузить расписание</div>';
+  });
+</script>
+</body>
+</html>

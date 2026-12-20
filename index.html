@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание 10-х классов</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #0f172a, #1e293b, #1a1040, #0f172a);
+  background-size: 400% 400%;
+  animation: bg 15s ease infinite;
+  color: #f1f5f9;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+@keyframes bg {
+  0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.badge {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: #93c5fd; border: 1px solid #334155; padding: 6px 16px;
+  border-radius: 999px; margin-bottom: 18px; animation: fadeUp .8s ease both;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 44px); text-align: center; line-height: 1.2;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: fadeUp .8s .15s ease both;
+}
+.sub { color: #94a3b8; margin: 12px 0 40px; text-align: center; animation: fadeUp .8s .3s ease both; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(180px, 240px)); gap: 20px; justify-content: center; }
+.card {
+  position: relative; display: block; text-decoration: none; color: inherit;
+  background: rgba(255,255,255,.06); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
+  padding: 32px 24px; text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  opacity: 0; animation: fadeUp .7s ease forwards;
+}
+.card:nth-child(1) { animation-delay: .35s; } .card:nth-child(2) { animation-delay: .45s; }
+.card:nth-child(3) { animation-delay: .55s; }
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(96,165,250,.6);
+  box-shadow: 0 20px 40px rgba(59,130,246,.25);
+}
+.card .emoji { font-size: 44px; display: block; margin-bottom: 14px; transition: transform .3s ease; }
+.card:hover .emoji { transform: scale(1.2) rotate(-6deg); }
+.card .name { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.card .go { font-size: 14px; color: #93c5fd; }
+footer { margin-top: 50px; color: #475569; font-size: 13px; animation: fadeUp 1s .8s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="badge">📅 10 классы</div>
+<h1>Расписание звонков и уроков</h1>
+<p class="sub">Выбери свой класс — расписание откроется сразу</p>
+<div class="grid">
+  <a class="card" href="view.html?class=10A"><span class="emoji">📗</span><div class="name">10А</div><div class="go">Смотреть →</div></a>
+  <a class="card" href="view.html?class=10I"><span class="emoji">📙</span><div class="name">10И</div><div class="go">Смотреть →</div></a>
+  <a class="card" href="view.html?class=10BG"><span class="emoji">📕</span><div class="name">10Б/Г</div><div class="go">Смотреть →</div></a>
+</div>
+<footer>Обновлено администрацией лицея</footer>
+</body>
+</html>
